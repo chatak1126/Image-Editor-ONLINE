@@ -37,4 +37,25 @@ imgUpload.addEventListener("change", ()=>{
         }
         
     }
+}) 
+
+
+// Adjustment Panel
+const brightnessOutput = document.querySelector(`output[for="brightness"]`);
+const brightnessSlider = document.querySelector("#brightness");
+brightnessSlider.addEventListener("input", ()=>{
+    const value = Number(brightnessSlider.value);
+    brightnessOutput.textContent = value;
+
+    imagePreview.style.filter = `brightness(${100 + value}%)`;
+})
+
+const contrastOutput = document.querySelector(`output[for="contrast"]`);
+const contrastSlider = document.querySelector("#contrast");
+
+contrastSlider.addEventListener("input", ()=>{
+    const value = Number(contrastSlider.value);
+    contrastOutput.textContent = value;
+
+    imagePreview.style.filter = `contrast(${100 + value}%)`;
 })

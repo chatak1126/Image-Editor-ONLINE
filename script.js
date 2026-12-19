@@ -39,23 +39,30 @@ imgUpload.addEventListener("change", ()=>{
     }
 }) 
 
-
 // Adjustment Panel
+let brightnessValue = 0;
+let ContrastValue = 0;
+
+function applyFilter(){
+    imagePreview.style.filter = `brightness(${100 + brightnessValue}%) contrast(${100 + ContrastValue}%)`;
+}
+
+// Brightness
 const brightnessOutput = document.querySelector(`output[for="brightness"]`);
 const brightnessSlider = document.querySelector("#brightness");
 brightnessSlider.addEventListener("input", ()=>{
-    const value = Number(brightnessSlider.value);
-    brightnessOutput.textContent = value;
+    brightnessValue  = Number(brightnessSlider.value);
+    brightnessOutput.textContent = brightnessValue;
 
-    imagePreview.style.filter = `brightness(${100 + value}%)`;
+    applyFilter();
 })
 
+// Contrast
 const contrastOutput = document.querySelector(`output[for="contrast"]`);
 const contrastSlider = document.querySelector("#contrast");
-
 contrastSlider.addEventListener("input", ()=>{
-    const value = Number(contrastSlider.value);
-    contrastOutput.textContent = value;
+    ContrastValue = Number(contrastSlider.value);
+    contrastOutput.textContent = ContrastValue;
 
-    imagePreview.style.filter = `contrast(${100 + value}%)`;
+    applyFilter();
 })

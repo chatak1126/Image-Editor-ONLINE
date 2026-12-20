@@ -4,6 +4,10 @@ const imgUpload = document.querySelector("#image-upload")
 const imagePreview = document.querySelector("#image-preview")
 const emptyState = document.querySelector("#empty-state")
 
+const canvas = document.createElement("canvas");
+const ctx = canvas.getContext("2d", { willReadFrequently: true });
+const originalImage = new Image();
+
 
 // displaying img name and img
 let selectedFile = null
@@ -15,10 +19,29 @@ imgUpload.addEventListener("change", ()=>{
         const newFile = imgUpload.files[0];
 
         if(newFile.type.startsWith("image/")){
-            if(imgURL){
-                URL.revokeObjectURL(imgURL);
-            }
+            
+            const previousURL = imgURL;
             imgURL = URL.createObjectURL(newFile);
+            
+            originalImage.onload = () => {
+                canvas.width = originalImage.naturalWidth;
+                canvas.height = originalImage.naturalHeight;
+
+                ctx.drawImage(originalImage, 0, 0);
+
+                const imageData = ctx.getImageData(
+                    0,
+                    0,
+                    canvas.width,
+                    canvas.height
+                );
+                console.log(imageData.data);
+
+                if(previousURL){
+                    URL.revokeObjectURL(previousURL);
+                }
+            };
+            originalImage.src = imgURL;
             imagePreview.src = imgURL;
             emptyState.hidden = true
             imagePreview.hidden = false
@@ -44,8 +67,8 @@ const adjustment = {
     brightnessValue : 0,
     contrastValue : 0,
     exposureValue : 0,
-    highlightValue : 0,
-    shadowValue : 0,
+    highlightsValue : 0,
+    shadowsValue : 0,
 }
 
 const expR = document.querySelector("#exp-r")
@@ -76,6 +99,12 @@ function applyChange(filterSlider, filterOutput){
     else if(filterSlider.id === "exposure"){
         adjustment.exposureValue = value;
     }
+    else if(filterSlider.id === "highlights"){
+        adjustment.highlightsValue = value;
+    }
+    else if(filterSlider.id === "shadows"){
+        adjustment.shadowsValue = value;
+    }
 
     applyFilter();
 }
@@ -94,3 +123,15 @@ contrastSlider.addEventListener("input", ()=>{applyChange(contrastSlider, contra
 const exposureOutput = document.querySelector(`output[for="exposure"]`);
 const exposureSlider = document.querySelector("#exposure");
 exposureSlider.addEventListener("input", ()=>{applyChange(exposureSlider, exposureOutput)});
+
+// Highlight
+const highlightsOutput = document.querySelector('output[for="highlights"]');
+const highlightsSlider = document.querySelector("#highlights");
+highlightsSlider.addEventListener("input", ()=>{applyChange(highlightsSlider, highlightsOutput)});
+
+// Shadows
+const shadowsOutput = document.querySelector('output[for="shadows"]');
+const shadowsSlider = document.querySelector("#shadows");
+shadowsSlider.addEventListener("input", ()=>{applyChange(shadowsSlider, shadowsOutput)});
+
+

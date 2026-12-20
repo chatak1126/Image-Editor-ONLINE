@@ -32,7 +32,7 @@ imgUpload.addEventListener("change", ()=>{
             error.className = "error-notification";
             document.body.appendChild(error);
             setTimeout(() => {
-                document.body.remove(error);
+                document.body.removeChild(error);
             }, 3000);
         }
         
@@ -41,10 +41,23 @@ imgUpload.addEventListener("change", ()=>{
 
 // Adjustment Panel
 let brightnessValue = 0;
-let ContrastValue = 0;
+let contrastValue = 0;
+let exposureValue = 0;
+
+const expR = document.querySelector("#exp-r")
+const expG = document.querySelector("#exp-g")
+const expB = document.querySelector("#exp-b")
 
 function applyFilter(){
-    imagePreview.style.filter = `brightness(${100 + brightnessValue}%) contrast(${100 + ContrastValue}%)`;
+
+    const stop = exposureValue/50;
+    const multiplier = Math.pow(2, stop);
+
+    expR.setAttribute("slope", multiplier);
+    expG.setAttribute("slope", multiplier);
+    expB.setAttribute("slope", multiplier);
+
+    imagePreview.style.filter=`brightness(${100 + brightnessValue}%) contrast(${100 + contrastValue}%) url(#exposure-filter)`;
 }
 
 // Brightness
@@ -61,8 +74,19 @@ brightnessSlider.addEventListener("input", ()=>{
 const contrastOutput = document.querySelector(`output[for="contrast"]`);
 const contrastSlider = document.querySelector("#contrast");
 contrastSlider.addEventListener("input", ()=>{
-    ContrastValue = Number(contrastSlider.value);
-    contrastOutput.textContent = ContrastValue;
+    contrastValue = Number(contrastSlider.value);
+    contrastOutput.textContent = contrastValue;
+
+    applyFilter();
+})
+
+// Exposure
+const exposureOutput = document.querySelector(`output[for="exposure"]`);
+const exposureSlider = document.querySelector("#exposure");
+
+exposureSlider.addEventListener("input", ()=>{
+    exposureValue = Number(exposureSlider.value);
+    exposureOutput.textContent = exposureValue;
 
     applyFilter();
 })

@@ -134,6 +134,17 @@
       </section>
     </aside>
   </main>
+
+  <svg width="0" height="0" style="position: absolute;">
+    <filter id="exposure-filter">
+      <feComponentTransfer>
+        <feFuncR id="exp-r" type="linear" slope="1" />
+        <feFuncG id="exp-g" type="linear" slope="1" />
+        <feFuncB id="exp-b" type="linear" slope="1" />
+      </feComponentTransfer>
+    </filter>
+  </svg>
+
   <script src="script.js"></script>
 </body>
 </html>

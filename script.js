@@ -40,9 +40,13 @@ imgUpload.addEventListener("change", ()=>{
 }) 
 
 // Adjustment Panel
-let brightnessValue = 0;
-let contrastValue = 0;
-let exposureValue = 0;
+const adjustment = {
+    brightnessValue : 0,
+    contrastValue : 0,
+    exposureValue : 0,
+    highlightValue : 0,
+    shadowValue : 0,
+}
 
 const expR = document.querySelector("#exp-r")
 const expG = document.querySelector("#exp-g")
@@ -50,43 +54,43 @@ const expB = document.querySelector("#exp-b")
 
 function applyFilter(){
 
-    const stop = exposureValue/50;
+    const stop = adjustment.exposureValue/50;
     const multiplier = Math.pow(2, stop);
 
     expR.setAttribute("slope", multiplier);
     expG.setAttribute("slope", multiplier);
     expB.setAttribute("slope", multiplier);
 
-    imagePreview.style.filter=`brightness(${100 + brightnessValue}%) contrast(${100 + contrastValue}%) url(#exposure-filter)`;
+    imagePreview.style.filter=`brightness(${100 + adjustment.brightnessValue}%) contrast(${100 + adjustment.contrastValue}%) url(#exposure-filter)`;
+}
+function applyChange(filterSlider, filterOutput){
+    const value = Number(filterSlider.value);
+    filterOutput.textContent = value;
+
+    if(filterSlider.id === "brightness"){
+        adjustment.brightnessValue = value;
+    }
+    else if(filterSlider.id === "contrast"){
+        adjustment.contrastValue = value;
+    }
+    else if(filterSlider.id === "exposure"){
+        adjustment.exposureValue = value;
+    }
+
+    applyFilter();
 }
 
 // Brightness
 const brightnessOutput = document.querySelector(`output[for="brightness"]`);
 const brightnessSlider = document.querySelector("#brightness");
-brightnessSlider.addEventListener("input", ()=>{
-    brightnessValue  = Number(brightnessSlider.value);
-    brightnessOutput.textContent = brightnessValue;
-
-    applyFilter();
-})
+brightnessSlider.addEventListener("input", ()=>{applyChange(brightnessSlider, brightnessOutput)});
 
 // Contrast
 const contrastOutput = document.querySelector(`output[for="contrast"]`);
 const contrastSlider = document.querySelector("#contrast");
-contrastSlider.addEventListener("input", ()=>{
-    contrastValue = Number(contrastSlider.value);
-    contrastOutput.textContent = contrastValue;
-
-    applyFilter();
-})
+contrastSlider.addEventListener("input", ()=>{applyChange(contrastSlider, contrastOutput)});
 
 // Exposure
 const exposureOutput = document.querySelector(`output[for="exposure"]`);
 const exposureSlider = document.querySelector("#exposure");
-
-exposureSlider.addEventListener("input", ()=>{
-    exposureValue = Number(exposureSlider.value);
-    exposureOutput.textContent = exposureValue;
-
-    applyFilter();
-})
+exposureSlider.addEventListener("input", ()=>{applyChange(exposureSlider, exposureOutput)});

@@ -54,11 +54,15 @@ imgUpload.addEventListener("change", ()=>{
                     const highlightWeight = smoothstep(0.45, 0.95, L_norm);
                     const shadowWeight = 1 - smoothstep(0.05, 0.55, L_norm);
 
-                    console.log(highlightWeight, shadowWeight);
+                    const highlightAdjustment = adjustment.highlightsValue*highlightWeight;
+                    const shadowAdjustment = adjustment.shadowsValue*shadowWeight;
+
+                    const amount = (highlightAdjustment + shadowAdjustment)*0.5;
+
+                    console.log(amount, highlightAdjustment, shadowAdjustment);
                     
                 }
                 
-
                 if(previousURL){
                     URL.revokeObjectURL(previousURL);
                 }

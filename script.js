@@ -13,6 +13,12 @@ const originalImage = new Image();
 let selectedFile = null
 let imgURL = null
 
+// Convert value of luminance into a smooth range bw 0-1
+function smoothstep(edge0, edge1, x) {
+    const t = Math.max(0, Math.min(1, (x - edge0) / (edge1 - edge0)));
+    return t * t * (3 - 2 * t);
+}
+
 imgUpload.addEventListener("change", ()=>{
     if (imgUpload.files.length > 0) {
 
@@ -35,7 +41,23 @@ imgUpload.addEventListener("change", ()=>{
                     canvas.width,
                     canvas.height
                 );
-                console.log(imageData.data);
+                const data = imageData.data;
+
+                for(let i = 0; i < 40; i += 4){
+                    const red = data[i];
+                    const green = data[i + 1];
+                    const blue = data[i + 2];
+
+                    const L = .2126*red + .7152*green + .0722*blue;
+                    const L_norm = L/255;
+                    // console.log(L_norm); 
+                    const highlightWeight = smoothstep(0.45, 0.95, L_norm);
+                    const shadowWeight = 1 - smoothstep(0.05, 0.55, L_norm);
+
+                    console.log(highlightWeight, shadowWeight);
+                    
+                }
+                
 
                 if(previousURL){
                     URL.revokeObjectURL(previousURL);
